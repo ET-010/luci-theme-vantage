@@ -2991,6 +2991,203 @@ html[data-darkmode="true"] #adb-dash { --adb-blocked: #e8897e; --adb-allowed: #6
 html[data-darkmode="false"] :is(#ban-status, #ban-report) { --ban-ok: #1f8a5f; --ban-err: #c0392b; --ban-info: #2f6fb0; }
 html[data-darkmode="true"] :is(#ban-status, #ban-report) { --ban-ok: #63c79b; --ban-err: #e8897e; --ban-info: #7fb3e8; }
 
+/* iStoreOS ships its own UI on top of LuCI: QuickStart, at admin/quickstart
+   (its routes also serve the Network Guide under admin/network_guide). Both
+   pick their palette from the OS colour scheme (@media
+   prefers-color-scheme: dark in quickstart/style.css), which the theme
+   toggle does not switch. With the toggle set to dark their cards stayed
+   white and their text fell to 1.1-2.1:1; with it set to light their
+   charts stayed dark.
+   Their two palettes are declared here, keyed on html[data-darkmode]
+   instead, and scoped to the pages that use them through the body
+   data-page value the theme already writes, so no other page is touched. */
+
+/* their palette, both states of the toggle */
+html[data-darkmode="false"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) {
+	--flow-bg-color: #fff;
+	--flow-span-color: rgba(0, 0, 0, .6);
+	--card-bg-color: #fff;
+	--card-box-shadow: 0 0 10px 1px #bfbfbf24;
+	--app-container_title-color: #1e1e1e;
+	--app-container_status-label_block: #000;
+	--app-container_status-label_bg: #f3f3f3;
+	--item-label_key-span-color: #333;
+	--item-label_value-span-color: #333;
+	--item_btn-border: 1px solid #553afb;
+	--item_btn-color: #553afb;
+	--tit-color: #1e1e1e;
+	--popup-bg-color: #fff;
+	--tag-bg-color: #f5f5f5;
+	--gradient-bg-color: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .8) 62%, rgba(255, 255, 255, 1) 100%);
+	--border-color: #e5e5e5;
+	--btn-border-color: #e5e5e5;
+	--card-txt-color: #32325d;
+	--SystemUpdateBanner-bg-color: #eff6ff;
+	--SystemUpdateBanner-border-color: #bedbff;
+	--SystemInfo-bg-color: #f9fafd;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) {
+	--flow-bg-color: transparent;
+	--flow-span-color: #ccc;
+	--card-bg-color: #88888822;
+	--card-box-shadow: 0 0 .5rem 0 rgba(0, 0, 0, .35);
+	--app-container_title-color: #ccc;
+	--app-container_status-label_block: #727272;
+	--app-container_status-label_bg: #0000001a;
+	--item-label_key-span-color: #ccc;
+	--item-label_value-span-color: #ccc;
+	--item_btn-border: 1px solid #ccc;
+	--item_btn-color: #ccc;
+	--tit-color: #ccc;
+	--popup-bg-color: #000;
+	--tag-bg-color: #1e1e1e;
+	--gradient-bg-color: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .8) 62%, rgba(0, 0, 0, 1) 100%);
+	--border-color: #0000001a;
+	--btn-border-color: #727272;
+	/* theirs is #32325d in both sets, which the white card text has to read
+	   on; on the dark card colour it lands at 1.4:1 */
+	--card-txt-color: #a9afb7;
+	--SystemUpdateBanner-bg-color: #2c2c2c;
+	--SystemUpdateBanner-border-color: #2c2c2c;
+	--SystemInfo-bg-color: #2c2c2c;
+}
+
+/* The rest of theirs does not read from a variable: the four home cards,
+   their badges, the containers the status chips are painted inline in, and
+   the table head and tab strip of the device page. Inline values need
+   !important to be overridden, which is why they are here. */
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .network_container,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .reusable-card,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .item_container > .item {
+	background-color: var(--s2) !important;
+	border: 1px solid var(--line) !important;
+	box-shadow: none !important;
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card.purple {
+	background-image: linear-gradient(180deg, rgba(139, 92, 246, .16), rgba(139, 92, 246, .04)) !important;
+	border-color: rgba(139, 92, 246, .32) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card.blue {
+	background-image: linear-gradient(180deg, rgba(59, 130, 246, .16), rgba(59, 130, 246, .04)) !important;
+	border-color: rgba(59, 130, 246, .32) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card.skyblue {
+	background-image: linear-gradient(180deg, rgba(56, 189, 248, .16), rgba(56, 189, 248, .04)) !important;
+	border-color: rgba(56, 189, 248, .32) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card.orange {
+	background-image: linear-gradient(180deg, rgba(249, 115, 22, .16), rgba(249, 115, 22, .04)) !important;
+	border-color: rgba(249, 115, 22, .32) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card .title,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card .content,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .reusable-card .card-header,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .reusable-card .content,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .item_container > .item .name,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .info > .item > .name {
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card .subtitle,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .path,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .echart,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .ip_address,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .title_box .title,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main [class$="-item_name"] {
+	color: var(--text-2) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main [class$="-item_value"] {
+	color: var(--text-3) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .feature-card .badge {
+	background: var(--s4) !important;
+	border-color: transparent !important;
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .item1.bgcolor1 {
+	background: rgba(59, 130, 246, .16) !important;
+	border: 1px solid rgba(59, 130, 246, .3) !important;
+	color: #93c5fd !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .item1.bgcolor2 {
+	background: rgba(45, 212, 191, .14) !important;
+	border: 1px solid rgba(45, 212, 191, .28) !important;
+	color: #5eead4 !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .tab > .item {
+	background: var(--s3) !important;
+	border: 1px solid var(--line) !important;
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .tab > .item:is(.active, .cloud.active) {
+	background: var(--accent-soft) !important;
+	border-color: var(--accent-line) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .device-manage-btn,
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .offline {
+	background: var(--s3) !important;
+	border: 1px solid var(--line) !important;
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .status_time {
+	background: rgba(45, 212, 191, .14) !important;
+	border: 1px solid rgba(45, 212, 191, .25) !important;
+	color: var(--ok) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .status-icon {
+	background: rgba(45, 212, 191, .16) !important;
+	color: var(--ok) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main :is(.progress-bar, .progress) {
+	background: var(--s4) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .card-header {
+	border-bottom-color: var(--line) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main :is(thead, thead tr, thead th) {
+	background: var(--s3) !important;
+	border-color: var(--line) !important;
+	color: var(--text-2) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main :is(table, tbody, tbody tr) {
+	background: transparent !important;
+	border-color: var(--line) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main tbody tr:hover {
+	background: var(--s3) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main :is(th, td) {
+	border-color: var(--line) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .tabs_box_g button {
+	background: transparent !important;
+	color: var(--text-2) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main .tabs_box_g button.active {
+	background: var(--accent-soft) !important;
+	color: var(--accent) !important;
+}
+html[data-darkmode="true"] :is(body[data-page^="admin-quickstart"], body[data-page^="admin-network_guide"]) #main :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+	background: var(--s3) !important;
+	border: 1px solid var(--line) !important;
+	color: var(--text) !important;
+}
+/* the Network Guide renders its own headings and its step text with a fixed
+   light background and a black-ish foreground, on a <h2>/<h3> as well as in
+   a <code> block (the bridge-mode preparation page) */
+html[data-darkmode="true"] body[data-page^="admin-network_guide"] #main :is(h2, h3, h4, h5, .title, .desc, .tips, p) {
+	background: transparent !important;
+	color: var(--text) !important;
+}
+html[data-darkmode="true"] body[data-page^="admin-network_guide"] #main :is(.desc, .tips, p) {
+	color: var(--text-2) !important;
+}
+html[data-darkmode="true"] body[data-page^="admin-network_guide"] #main :is(code, pre) {
+	background: var(--s3) !important;
+	color: var(--text-2) !important;
+}
+
 /* Network -> Firewall: what a rule does reads at a glance. LuCI marks a
    rule's raw target on its action (var[data-tooltip], never translated)
    and each policy on its select's option values, so none of this depends
